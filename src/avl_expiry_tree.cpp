@@ -29,3 +29,36 @@ void AVLExpiryTree::destroyTree(AVLNode* node) {
     // Never delete node->batch here because other structures may still use it.
     delete node;
 }
+
+// ============================================================================
+// Tree State Queries and Composite-Key Ordering (Stage 1 Foundation)
+// ============================================================================
+
+bool AVLExpiryTree::isEmpty() const {
+    return root == nullptr;
+}
+
+int AVLExpiryTree::getSize() const {
+    return nodeCount;
+}
+
+int AVLExpiryTree::compareKeys(int expiryKeyA, int batchIdA,
+                               int expiryKeyB, int batchIdB) {
+    // Primary key comparison: earlier expiryKey comes first.
+    if (expiryKeyA < expiryKeyB) {
+        return -1;
+    }
+    if (expiryKeyA > expiryKeyB) {
+        return 1;
+    }
+
+    // Secondary key comparison: break expiry ties deterministically by batchId.
+    if (batchIdA < batchIdB) {
+        return -1;
+    }
+    if (batchIdA > batchIdB) {
+        return 1;
+    }
+
+    return 0;
+}
