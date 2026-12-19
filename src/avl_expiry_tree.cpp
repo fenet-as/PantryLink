@@ -311,12 +311,21 @@ AVLNode* AVLExpiryTree::removeNode(AVLNode* node, int expiryKey, int batchId,
             removed = true;
             return replacement;
         }
+
+        // Case 3 (two children): borrow the inorder successor's FoodBatch pointer
+        // and remove the successor node from the right subtree.
+        AVLNode* successor = findMinNode(node->right);
+        node->batch = successor->batch;
+        node->right = removeNode(node->right,
+                                 successor->batch->expiryKey,
+                                 successor->batch->batchId,
+                                 removed);
     }
 
     if (!removed) {
         return node;
     }
 
-    updateHeight(node);
-    return node;
+    // Recompute height and rebalance on recursion unwind.
+    return rebalanceNode(node);
 }
