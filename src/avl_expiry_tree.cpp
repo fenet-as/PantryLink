@@ -91,3 +91,26 @@ int AVLExpiryTree::getBalanceFactor(const AVLNode* node) const {
     }
     return getHeight(node->left) - getHeight(node->right);
 }
+
+// ============================================================================
+// AVL Rotations (Stage 2)
+// ============================================================================
+
+AVLNode* AVLExpiryTree::rotateRight(AVLNode* node) {
+    if (node == nullptr || node->left == nullptr) {
+        return node;
+    }
+
+    AVLNode* newRoot = node->left;
+    AVLNode* transferSubtree = newRoot->right;
+
+    // Promote newRoot and reattach transferSubtree as node's left child.
+    newRoot->right = node;
+    node->left = transferSubtree;
+
+    // Bottom-up height update: child (node) must be updated before parent (newRoot).
+    updateHeight(node);
+    updateHeight(newRoot);
+
+    return newRoot;
+}
