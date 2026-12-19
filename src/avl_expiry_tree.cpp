@@ -1,5 +1,7 @@
 #include "avl_expiry_tree.hpp"
 
+#include <iostream>
+
 // ============================================================================
 // Construction, Destruction, and Cleanup (Stage 1 Foundation)
 // ============================================================================
@@ -337,4 +339,59 @@ bool AVLExpiryTree::removeBatch(int expiryKey, int batchId) {
         --nodeCount;
     }
     return removed;
+}
+
+void AVLExpiryTree::inorderHelper(const AVLNode* node, FoodBatch** outBatches,
+                                  int maxCapacity, int& count) const {
+    if (node == nullptr || count >= maxCapacity) {
+        return;
+    }
+
+    inorderHelper(node->left, outBatches, maxCapacity, count);
+
+    if (count < maxCapacity && node->batch != nullptr) {
+        outBatches[count] = node->batch;
+        ++count;
+    }
+
+    inorderHelper(node->right, outBatches, maxCapacity, count);
+}
+
+int AVLExpiryTree::inorderTraversal(FoodBatch** outBatches, int maxCapacity) const {
+    if (outBatches == nullptr || maxCapacity <= 0) {
+        return 0;
+    }
+
+    int count = 0;
+    inorderHelper(root, outBatches, maxCapacity, count);
+    return count;
+}
+
+void AVLExpiryTree::printInorderHelper(const AVLNode* node) const {
+    if (node == nullptr) {
+        return;
+    }
+
+    printInorderHelper(node->left);
+
+    if (node->batch != nullptr) {
+        const int available = node->batch->totalQuantity - node->batch->claimedQuantity;
+        std::cout << "[ID: " << node->batch->batchId
+                  << " | Item: " << node->batch->itemName
+                  << " | Category: " << node->batch->category
+                  << " | Expiry: " << node->batch->expiryDate
+                  << " (key=" << node->batch->expiryKey << ")"
+                  << " | Available: " << available << "]\n";
+    }
+
+    printInorderHelper(node->right);
+}
+
+void AVLExpiryTree::printInorder() const {
+    if (isEmpty()) {
+        std::cout << "AVL Expiry Tree is empty.\n";
+        return;
+    }
+
+    printInorderHelper(root);
 }
