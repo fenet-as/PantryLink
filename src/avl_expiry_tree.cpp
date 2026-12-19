@@ -62,3 +62,32 @@ int AVLExpiryTree::compareKeys(int expiryKeyA, int batchIdA,
 
     return 0;
 }
+
+// ============================================================================
+// Height and Balance Factor Helpers (Stage 2)
+// ============================================================================
+
+int AVLExpiryTree::maxValue(int a, int b) {
+    return (a > b) ? a : b;
+}
+
+int AVLExpiryTree::getHeight(const AVLNode* node) const {
+    if (node == nullptr) {
+        return 0;
+    }
+    return node->height;
+}
+
+void AVLExpiryTree::updateHeight(AVLNode* node) {
+    if (node == nullptr) {
+        return;
+    }
+    node->height = 1 + maxValue(getHeight(node->left), getHeight(node->right));
+}
+
+int AVLExpiryTree::getBalanceFactor(const AVLNode* node) const {
+    if (node == nullptr) {
+        return 0;
+    }
+    return getHeight(node->left) - getHeight(node->right);
+}
