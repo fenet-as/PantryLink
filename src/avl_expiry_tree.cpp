@@ -29,6 +29,9 @@ void AVLExpiryTree::destroyTree(AVLNode* node) {
 
     // Ownership rule: AVLExpiryTree owns AVLNode objects, NOT FoodBatch objects.
     // Never delete node->batch here because other structures may still use it.
+    node->batch = nullptr;
+    node->left = nullptr;
+    node->right = nullptr;
     delete node;
 }
 
@@ -314,6 +317,9 @@ AVLNode* AVLExpiryTree::removeNode(AVLNode* node, int expiryKey, int batchId,
         if (node->left == nullptr || node->right == nullptr) {
             AVLNode* replacement = (node->left != nullptr) ? node->left : node->right;
             // Preserve the externally owned FoodBatch object; only free the AVLNode.
+            node->batch = nullptr;
+            node->left = nullptr;
+            node->right = nullptr;
             delete node;
             removed = true;
             return replacement;
