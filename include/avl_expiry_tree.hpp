@@ -124,7 +124,7 @@ private:
     /**
      * @brief Recursively searches for a node matching (expiryKey, batchId).
      */
-    AVLNode* searchNode(AVLNode* node, int expiryKey, int batchId) const;
+    const AVLNode* searchNode(const AVLNode* node, int expiryKey, int batchId) const;
 
     /**
      * @brief Recursively removes the node matching (expiryKey, batchId)
@@ -135,7 +135,7 @@ private:
     /**
      * @brief Finds the node with the smallest composite key in a subtree.
      */
-    AVLNode* findMinNode(AVLNode* node) const;
+    const AVLNode* findMinNode(const AVLNode* node) const;
 
     /**
      * @brief Populates outBatches in ascending (expiryKey, batchId) order.

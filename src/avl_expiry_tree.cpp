@@ -238,7 +238,7 @@ bool AVLExpiryTree::insertBatch(FoodBatch* batch) {
     return inserted;
 }
 
-AVLNode* AVLExpiryTree::searchNode(AVLNode* node, int expiryKey, int batchId) const {
+const AVLNode* AVLExpiryTree::searchNode(const AVLNode* node, int expiryKey, int batchId) const {
     if (node == nullptr || node->batch == nullptr) {
         return nullptr;
     }
@@ -266,12 +266,12 @@ FoodBatch* AVLExpiryTree::searchBatch(int expiryKey, int batchId) const {
 // Deletion and FEFO Support (Stage 4)
 // ============================================================================
 
-AVLNode* AVLExpiryTree::findMinNode(AVLNode* node) const {
+const AVLNode* AVLExpiryTree::findMinNode(const AVLNode* node) const {
     if (node == nullptr) {
         return nullptr;
     }
 
-    AVLNode* current = node;
+    const AVLNode* current = node;
     while (current->left != nullptr) {
         current = current->left;
     }
@@ -316,7 +316,7 @@ AVLNode* AVLExpiryTree::removeNode(AVLNode* node, int expiryKey, int batchId,
 
         // Case 3 (two children): borrow the inorder successor's FoodBatch pointer
         // and remove the successor node from the right subtree.
-        AVLNode* successor = findMinNode(node->right);
+        const AVLNode* successor = findMinNode(node->right);
         node->batch = successor->batch;
         node->right = removeNode(node->right,
                                  successor->batch->expiryKey,
