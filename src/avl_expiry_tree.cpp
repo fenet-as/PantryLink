@@ -329,3 +329,12 @@ AVLNode* AVLExpiryTree::removeNode(AVLNode* node, int expiryKey, int batchId,
     // Recompute height and rebalance on recursion unwind.
     return rebalanceNode(node);
 }
+
+bool AVLExpiryTree::removeBatch(int expiryKey, int batchId) {
+    bool removed = false;
+    root = removeNode(root, expiryKey, batchId, removed);
+    if (removed) {
+        --nodeCount;
+    }
+    return removed;
+}
