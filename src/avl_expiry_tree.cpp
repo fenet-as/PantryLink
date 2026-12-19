@@ -251,3 +251,11 @@ AVLNode* AVLExpiryTree::searchNode(AVLNode* node, int expiryKey, int batchId) co
     }
     return searchNode(node->right, expiryKey, batchId);
 }
+
+FoodBatch* AVLExpiryTree::searchBatch(int expiryKey, int batchId) const {
+    const AVLNode* found = searchNode(root, expiryKey, batchId);
+    if (found == nullptr) {
+        return nullptr;
+    }
+    return found->batch;
+}
