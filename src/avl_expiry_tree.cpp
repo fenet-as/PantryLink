@@ -209,8 +209,16 @@ AVLNode* AVLExpiryTree::insertNode(AVLNode* node, FoodBatch* batch, bool& insert
         node->left = insertNode(node->left, batch, inserted);
     } else if (cmp > 0) {
         node->right = insertNode(node->right, batch, inserted);
+    } else {
+        // Duplicate composite key (expiryKey, batchId): reject without modifying tree.
+        inserted = false;
+        return node;
     }
 
-    updateHeight(node);
-    return node;
+    if (!inserted) {
+        return node;
+    }
+
+    // Update height and restore AVL balance invariant on recursion unwind.
+    return rebalanceNode(node);
 }
