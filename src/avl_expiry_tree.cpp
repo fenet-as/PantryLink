@@ -222,3 +222,16 @@ AVLNode* AVLExpiryTree::insertNode(AVLNode* node, FoodBatch* batch, bool& insert
     // Update height and restore AVL balance invariant on recursion unwind.
     return rebalanceNode(node);
 }
+
+bool AVLExpiryTree::insertBatch(FoodBatch* batch) {
+    if (batch == nullptr) {
+        return false;
+    }
+
+    bool inserted = false;
+    root = insertNode(root, batch, inserted);
+    if (inserted) {
+        ++nodeCount;
+    }
+    return inserted;
+}
