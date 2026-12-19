@@ -165,27 +165,32 @@ public:
 
     /**
      * @brief Inserts a non-null FoodBatch pointer into the AVL tree.
-     * @param batch Pointer to an externally managed FoodBatch.
-     * @return true if inserted, false if batch is nullptr or key already exists.
+     * @param batch Pointer to an externally managed FoodBatch (must remain valid
+     *              while stored in the tree; not copied or owned).
+     * @return true if inserted, false if batch is nullptr or duplicate (expiryKey, batchId).
+     * @complexity O(log n) time, O(log n) stack space.
      */
     bool insertBatch(FoodBatch* batch);
 
     /**
      * @brief Searches for a batch by its composite key (expiryKey, batchId).
-     * @return Original FoodBatch* if found, or nullptr otherwise.
+     * @return Original FoodBatch* if found, or nullptr if empty/not present.
+     * @complexity O(log n) time, O(log n) stack space.
      */
     FoodBatch* searchBatch(int expiryKey, int batchId) const;
 
     /**
      * @brief Removes the AVLNode matching (expiryKey, batchId) without
      *        deleting the underlying FoodBatch object.
-     * @return true if a matching node was removed, false otherwise.
+     * @return true if a matching node was removed, false if empty/not found.
+     * @complexity O(log n) time, O(log n) stack space.
      */
     bool removeBatch(int expiryKey, int batchId);
 
     /**
-     * @brief Returns the FoodBatch with the earliest expiry (minimum key).
+     * @brief Returns the FoodBatch with the earliest expiry (minimum composite key).
      * @return Original FoodBatch* or nullptr if the tree is empty.
+     * @complexity O(log n) time, O(1) extra space.
      */
     FoodBatch* getEarliestExpiry() const noexcept;
 
@@ -193,27 +198,32 @@ public:
      * @brief Copies FoodBatch pointers into outBatches in ascending expiry order.
      * @param outBatches Caller-allocated array of FoodBatch*.
      * @param maxCapacity Maximum number of pointers outBatches can hold.
-     * @return Number of pointers written to outBatches.
+     * @return Number of pointers written (0 if outBatches is nullptr, maxCapacity <= 0, or empty).
+     * @complexity O(n) time (stops early at maxCapacity), O(log n) stack space.
      */
     int inorderTraversal(FoodBatch** outBatches, int maxCapacity) const;
 
     /**
      * @brief Prints all batches in ascending expiry order to standard output.
+     * @complexity O(n) time, O(log n) stack space.
      */
     void printInorder() const;
 
     /**
-     * @brief Removes and deletes all AVLNode objects, resetting the tree.
+     * @brief Removes and deletes all AVLNode objects without freeing FoodBatch objects.
+     * @complexity O(n) time, O(log n) stack space.
      */
     void clear();
 
     /**
      * @brief Checks whether the tree contains zero nodes.
+     * @complexity O(1) time and space.
      */
     bool isEmpty() const noexcept;
 
     /**
      * @brief Returns the number of nodes currently stored in the tree.
+     * @complexity O(1) time and space.
      */
     int getSize() const noexcept;
 };
