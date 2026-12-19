@@ -187,3 +187,30 @@ AVLNode* AVLExpiryTree::rebalanceNode(AVLNode* node) {
 
     return node;
 }
+
+// ============================================================================
+// Insertion and Searching (Stage 3)
+// ============================================================================
+
+AVLNode* AVLExpiryTree::insertNode(AVLNode* node, FoodBatch* batch, bool& inserted) {
+    if (node == nullptr) {
+        inserted = true;
+        return new AVLNode(batch);
+    }
+
+    if (node->batch == nullptr) {
+        inserted = false;
+        return node;
+    }
+
+    const int cmp = compareKeys(batch->expiryKey, batch->batchId,
+                                node->batch->expiryKey, node->batch->batchId);
+    if (cmp < 0) {
+        node->left = insertNode(node->left, batch, inserted);
+    } else if (cmp > 0) {
+        node->right = insertNode(node->right, batch, inserted);
+    }
+
+    updateHeight(node);
+    return node;
+}
