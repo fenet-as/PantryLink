@@ -114,3 +114,22 @@ AVLNode* AVLExpiryTree::rotateRight(AVLNode* node) {
 
     return newRoot;
 }
+
+AVLNode* AVLExpiryTree::rotateLeft(AVLNode* node) {
+    if (node == nullptr || node->right == nullptr) {
+        return node;
+    }
+
+    AVLNode* newRoot = node->right;
+    AVLNode* transferSubtree = newRoot->left;
+
+    // Promote newRoot and reattach transferSubtree as node's right child.
+    newRoot->left = node;
+    node->right = transferSubtree;
+
+    // Bottom-up height update: child (node) must be updated before parent (newRoot).
+    updateHeight(node);
+    updateHeight(newRoot);
+
+    return newRoot;
+}
