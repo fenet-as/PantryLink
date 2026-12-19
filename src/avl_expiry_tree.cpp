@@ -133,3 +133,25 @@ AVLNode* AVLExpiryTree::rotateLeft(AVLNode* node) {
 
     return newRoot;
 }
+
+AVLNode* AVLExpiryTree::rotateLeftRight(AVLNode* node) {
+    if (node == nullptr || node->left == nullptr || node->left->right == nullptr) {
+        return node;
+    }
+
+    // Step 1: Left-rotate the left child to convert LR into an LL shape.
+    node->left = rotateLeft(node->left);
+    // Step 2: Right-rotate node to restore AVL balance.
+    return rotateRight(node);
+}
+
+AVLNode* AVLExpiryTree::rotateRightLeft(AVLNode* node) {
+    if (node == nullptr || node->right == nullptr || node->right->left == nullptr) {
+        return node;
+    }
+
+    // Step 1: Right-rotate the right child to convert RL into an RR shape.
+    node->right = rotateRight(node->right);
+    // Step 2: Left-rotate node to restore AVL balance.
+    return rotateLeft(node);
+}

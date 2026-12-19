@@ -89,6 +89,24 @@ private:
      */
     AVLNode* rotateRight(AVLNode* node);
 
+    /**
+     * @brief Performs a Left-Right double rotation around node (handles LR imbalance).
+     * @return New subtree root after rotation.
+     */
+    AVLNode* rotateLeftRight(AVLNode* node);
+
+    /**
+     * @brief Performs a Right-Left double rotation around node (handles RL imbalance).
+     * @return New subtree root after rotation.
+     */
+    AVLNode* rotateRightLeft(AVLNode* node);
+
+    /**
+     * @brief Updates node height and applies LL, RR, LR, or RL rotation if needed.
+     * @return New subtree root after balancing.
+     */
+    AVLNode* rebalanceNode(AVLNode* node);
+
     // --- Composite-key comparison ---
     /**
      * @brief Compares two composite keys (expiryKey, batchId) without overflow.
