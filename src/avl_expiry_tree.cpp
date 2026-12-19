@@ -283,3 +283,40 @@ FoodBatch* AVLExpiryTree::getEarliestExpiry() const {
     }
     return earliest->batch;
 }
+
+AVLNode* AVLExpiryTree::removeNode(AVLNode* node, int expiryKey, int batchId,
+                                   bool& removed) {
+    if (node == nullptr) {
+        removed = false;
+        return nullptr;
+    }
+
+    if (node->batch == nullptr) {
+        removed = false;
+        return node;
+    }
+
+    const int cmp = compareKeys(expiryKey, batchId,
+                                node->batch->expiryKey, node->batch->batchId);
+    if (cmp < 0) {
+        node->left = removeNode(node->left, expiryKey, batchId, removed);
+    } else if (cmp > 0) {
+        node->right = removeNode(node->right, expiryKey, batchId, removed);
+    } else {
+        // Case 1 (leaf) and Case 2 (one child): promote non-null child or nullptr.
+        if (node->left == nullptr || node->right == nullptr) {
+            AVLNode* replacement = (node->left != nullptr) ? node->left : node->right;
+            // Preserve the externally owned FoodBatch object; only free the AVLNode.
+            delete node;
+            removed = true;
+            return replacement;
+        }
+    }
+
+    if (!removed) {
+        return node;
+    }
+
+    updateHeight(node);
+    return node;
+}
