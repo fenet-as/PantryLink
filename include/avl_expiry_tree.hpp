@@ -32,7 +32,7 @@ struct AVLNode {
      * @brief Constructs a leaf AVLNode wrapping a non-owning FoodBatch pointer.
      * @param batchPtr Pointer to an externally owned FoodBatch object.
      */
-    explicit AVLNode(FoodBatch* batchPtr)
+    explicit AVLNode(FoodBatch* batchPtr) noexcept
         : batch(batchPtr), left(nullptr), right(nullptr), height(1) {}
 };
 
@@ -60,22 +60,22 @@ private:
     /**
      * @brief Safely retrieves the height of a node (0 for nullptr).
      */
-    int getHeight(const AVLNode* node) const;
+    int getHeight(const AVLNode* node) const noexcept;
 
     /**
      * @brief Computes balance factor as getHeight(left) - getHeight(right).
      */
-    int getBalanceFactor(const AVLNode* node) const;
+    int getBalanceFactor(const AVLNode* node) const noexcept;
 
     /**
      * @brief Recomputes and stores node->height from its children.
      */
-    void updateHeight(AVLNode* node);
+    void updateHeight(AVLNode* node) noexcept;
 
     /**
      * @brief Returns the greater of two integers without <algorithm>.
      */
-    static int maxValue(int a, int b);
+    static int maxValue(int a, int b) noexcept;
 
     /**
      * @brief Performs a single left rotation around node (handles RR imbalance).
@@ -113,7 +113,7 @@ private:
      * @return -1 if A < B, 0 if A == B, +1 if A > B.
      */
     static int compareKeys(int expiryKeyA, int batchIdA,
-                           int expiryKeyB, int batchIdB);
+                           int expiryKeyB, int batchIdB) noexcept;
 
     // --- Recursive operation helpers (Stages 3 & 4) ---
     /**
@@ -135,7 +135,7 @@ private:
     /**
      * @brief Finds the node with the smallest composite key in a subtree.
      */
-    const AVLNode* findMinNode(const AVLNode* node) const;
+    const AVLNode* findMinNode(const AVLNode* node) const noexcept;
 
     /**
      * @brief Populates outBatches in ascending (expiryKey, batchId) order.
@@ -152,7 +152,7 @@ public:
     /**
      * @brief Constructs an empty AVLExpiryTree.
      */
-    AVLExpiryTree();
+    AVLExpiryTree() noexcept;
 
     /**
      * @brief Destroys all AVLNode objects without deleting FoodBatch objects.
@@ -187,7 +187,7 @@ public:
      * @brief Returns the FoodBatch with the earliest expiry (minimum key).
      * @return Original FoodBatch* or nullptr if the tree is empty.
      */
-    FoodBatch* getEarliestExpiry() const;
+    FoodBatch* getEarliestExpiry() const noexcept;
 
     /**
      * @brief Copies FoodBatch pointers into outBatches in ascending expiry order.
@@ -210,12 +210,12 @@ public:
     /**
      * @brief Checks whether the tree contains zero nodes.
      */
-    bool isEmpty() const;
+    bool isEmpty() const noexcept;
 
     /**
      * @brief Returns the number of nodes currently stored in the tree.
      */
-    int getSize() const;
+    int getSize() const noexcept;
 };
 
 #endif // PANTRYLINK_AVL_EXPIRY_TREE_HPP

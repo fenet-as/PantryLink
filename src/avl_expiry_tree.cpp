@@ -6,7 +6,7 @@
 // Construction, Destruction, and Cleanup (Stage 1 Foundation)
 // ============================================================================
 
-AVLExpiryTree::AVLExpiryTree() : root(nullptr), nodeCount(0) {}
+AVLExpiryTree::AVLExpiryTree() noexcept : root(nullptr), nodeCount(0) {}
 
 AVLExpiryTree::~AVLExpiryTree() {
     clear();
@@ -39,16 +39,16 @@ void AVLExpiryTree::destroyTree(AVLNode* node) {
 // Tree State Queries and Composite-Key Ordering (Stage 1 Foundation)
 // ============================================================================
 
-bool AVLExpiryTree::isEmpty() const {
+bool AVLExpiryTree::isEmpty() const noexcept {
     return root == nullptr;
 }
 
-int AVLExpiryTree::getSize() const {
+int AVLExpiryTree::getSize() const noexcept {
     return nodeCount;
 }
 
 int AVLExpiryTree::compareKeys(int expiryKeyA, int batchIdA,
-                               int expiryKeyB, int batchIdB) {
+                               int expiryKeyB, int batchIdB) noexcept {
     // Primary key comparison: earlier expiryKey comes first.
     if (expiryKeyA < expiryKeyB) {
         return -1;
@@ -72,25 +72,25 @@ int AVLExpiryTree::compareKeys(int expiryKeyA, int batchIdA,
 // Height and Balance Factor Helpers (Stage 2)
 // ============================================================================
 
-int AVLExpiryTree::maxValue(int a, int b) {
+int AVLExpiryTree::maxValue(int a, int b) noexcept {
     return (a > b) ? a : b;
 }
 
-int AVLExpiryTree::getHeight(const AVLNode* node) const {
+int AVLExpiryTree::getHeight(const AVLNode* node) const noexcept {
     if (node == nullptr) {
         return 0;
     }
     return node->height;
 }
 
-void AVLExpiryTree::updateHeight(AVLNode* node) {
+void AVLExpiryTree::updateHeight(AVLNode* node) noexcept {
     if (node == nullptr) {
         return;
     }
     node->height = 1 + maxValue(getHeight(node->left), getHeight(node->right));
 }
 
-int AVLExpiryTree::getBalanceFactor(const AVLNode* node) const {
+int AVLExpiryTree::getBalanceFactor(const AVLNode* node) const noexcept {
     if (node == nullptr) {
         return 0;
     }
@@ -274,7 +274,7 @@ FoodBatch* AVLExpiryTree::searchBatch(int expiryKey, int batchId) const {
 // Deletion and FEFO Support (Stage 4)
 // ============================================================================
 
-const AVLNode* AVLExpiryTree::findMinNode(const AVLNode* node) const {
+const AVLNode* AVLExpiryTree::findMinNode(const AVLNode* node) const noexcept {
     if (node == nullptr) {
         return nullptr;
     }
@@ -286,7 +286,7 @@ const AVLNode* AVLExpiryTree::findMinNode(const AVLNode* node) const {
     return current;
 }
 
-FoodBatch* AVLExpiryTree::getEarliestExpiry() const {
+FoodBatch* AVLExpiryTree::getEarliestExpiry() const noexcept {
     const AVLNode* earliest = findMinNode(root);
     if (earliest == nullptr) {
         return nullptr;
