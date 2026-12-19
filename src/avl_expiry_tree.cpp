@@ -235,3 +235,19 @@ bool AVLExpiryTree::insertBatch(FoodBatch* batch) {
     }
     return inserted;
 }
+
+AVLNode* AVLExpiryTree::searchNode(AVLNode* node, int expiryKey, int batchId) const {
+    if (node == nullptr || node->batch == nullptr) {
+        return nullptr;
+    }
+
+    const int cmp = compareKeys(expiryKey, batchId,
+                                node->batch->expiryKey, node->batch->batchId);
+    if (cmp == 0) {
+        return node;
+    }
+    if (cmp < 0) {
+        return searchNode(node->left, expiryKey, batchId);
+    }
+    return searchNode(node->right, expiryKey, batchId);
+}
