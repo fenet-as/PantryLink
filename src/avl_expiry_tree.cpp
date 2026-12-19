@@ -259,3 +259,27 @@ FoodBatch* AVLExpiryTree::searchBatch(int expiryKey, int batchId) const {
     }
     return found->batch;
 }
+
+// ============================================================================
+// Deletion and FEFO Support (Stage 4)
+// ============================================================================
+
+AVLNode* AVLExpiryTree::findMinNode(AVLNode* node) const {
+    if (node == nullptr) {
+        return nullptr;
+    }
+
+    AVLNode* current = node;
+    while (current->left != nullptr) {
+        current = current->left;
+    }
+    return current;
+}
+
+FoodBatch* AVLExpiryTree::getEarliestExpiry() const {
+    const AVLNode* earliest = findMinNode(root);
+    if (earliest == nullptr) {
+        return nullptr;
+    }
+    return earliest->batch;
+}
