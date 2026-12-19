@@ -155,3 +155,35 @@ AVLNode* AVLExpiryTree::rotateRightLeft(AVLNode* node) {
     // Step 2: Left-rotate node to restore AVL balance.
     return rotateLeft(node);
 }
+
+AVLNode* AVLExpiryTree::rebalanceNode(AVLNode* node) {
+    if (node == nullptr) {
+        return nullptr;
+    }
+
+    // Recompute height from current children before evaluating balance factor.
+    updateHeight(node);
+    const int balance = getBalanceFactor(node);
+
+    // Left-heavy subtree (balance > 1): LL or LR case.
+    if (balance > 1) {
+        if (getBalanceFactor(node->left) >= 0) {
+            // LL case (also handles BF == 0 on left child during deletion).
+            return rotateRight(node);
+        }
+        // LR case: left child is right-heavy (BF < 0).
+        return rotateLeftRight(node);
+    }
+
+    // Right-heavy subtree (balance < -1): RR or RL case.
+    if (balance < -1) {
+        if (getBalanceFactor(node->right) <= 0) {
+            // RR case (also handles BF == 0 on right child during deletion).
+            return rotateLeft(node);
+        }
+        // RL case: right child is left-heavy (BF > 0).
+        return rotateRightLeft(node);
+    }
+
+    return node;
+}
