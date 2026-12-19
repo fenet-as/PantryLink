@@ -195,6 +195,11 @@ AVLNode* AVLExpiryTree::rebalanceNode(AVLNode* node) {
 // ============================================================================
 
 AVLNode* AVLExpiryTree::insertNode(AVLNode* node, FoodBatch* batch, bool& inserted) {
+    if (batch == nullptr) {
+        inserted = false;
+        return node;
+    }
+
     if (node == nullptr) {
         inserted = true;
         return new AVLNode(batch);
@@ -317,6 +322,10 @@ AVLNode* AVLExpiryTree::removeNode(AVLNode* node, int expiryKey, int batchId,
         // Case 3 (two children): borrow the inorder successor's FoodBatch pointer
         // and remove the successor node from the right subtree.
         const AVLNode* successor = findMinNode(node->right);
+        if (successor == nullptr || successor->batch == nullptr) {
+            removed = false;
+            return node;
+        }
         node->batch = successor->batch;
         node->right = removeNode(node->right,
                                  successor->batch->expiryKey,
