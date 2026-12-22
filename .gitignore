@@ -1,0 +1,5 @@
+*.exe
+*.o
+build/
+.vscode/
+data/test_*.csv
